@@ -8,10 +8,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Models\" />
-    <Folder Include="Utlities\" />
+    <Compile Remove="Utlities\**" />
+    <EmbeddedResource Remove="Utlities\**" />
+    <None Remove="Utlities\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Folder Include="Services\" />
     <Folder Include="Panels\" />
+    <Folder Include="Services\" />
+    <Folder Include="Panels\" />
+    <Folder Include="Utilities\" />
   </ItemGroup>
 
   <ItemGroup>
