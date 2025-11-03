@@ -45,6 +45,9 @@ namespace SchoolApp.Data
                 .WithMany()
                 .HasForeignKey(g => g.TeacherId);
 
+            modelBuilder.Entity<ClassSubject>()
+                     .HasIndex(cs => new { cs.ClassRoomId, cs.SubjectId }).IsUnique();
+
 
             // many to many relationships
             modelBuilder.Entity<TeacherAssignment>().HasOne(t => t.Teacher)
@@ -87,5 +90,6 @@ namespace SchoolApp.Data
         public DbSet<TeacherAssignment> TeacherAssignments { get; set; }
         public DbSet<Student> Students { get; set; }
         public DbSet<Grade> Grades { get; set; }
+        public DbSet<ClassSubject> ClassSubjects { get; set; }
     }
 }

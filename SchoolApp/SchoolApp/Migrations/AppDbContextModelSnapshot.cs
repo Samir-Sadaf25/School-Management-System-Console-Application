@@ -39,6 +39,30 @@ namespace SchoolApp.Migrations
                     b.ToTable("ClassRooms", (string)null);
                 });
 
+            modelBuilder.Entity("SchoolApp.Models.ClassSubject", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClassRoomId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubjectId");
+
+                    b.HasIndex("ClassRoomId", "SubjectId")
+                        .IsUnique();
+
+                    b.ToTable("ClassSubjects");
+                });
+
             modelBuilder.Entity("SchoolApp.Models.Grade", b =>
                 {
                     b.Property<int>("Id")
@@ -191,6 +215,25 @@ namespace SchoolApp.Migrations
                             UserType = 1,
                             Username = "teacher1"
                         });
+                });
+
+            modelBuilder.Entity("SchoolApp.Models.ClassSubject", b =>
+                {
+                    b.HasOne("SchoolApp.Models.ClassRoom", "ClassRoom")
+                        .WithMany()
+                        .HasForeignKey("ClassRoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SchoolApp.Models.Subject", "Subject")
+                        .WithMany()
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ClassRoom");
+
+                    b.Navigation("Subject");
                 });
 
             modelBuilder.Entity("SchoolApp.Models.Grade", b =>
