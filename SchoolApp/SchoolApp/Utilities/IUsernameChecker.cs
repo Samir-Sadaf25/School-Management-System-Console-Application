@@ -8,6 +8,6 @@ namespace SchoolApp.Utilities
 {
     public interface IUsernameChecker
     {
-        bool isValid(string username);
+        bool IsValid(string username);
     }
 }

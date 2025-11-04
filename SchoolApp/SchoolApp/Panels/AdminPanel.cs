@@ -120,7 +120,7 @@ namespace SchoolApp.Panels
             if (_subjectService.getByName(name) != null)
                 Console.WriteLine("subject alrady exists");
             _subjectService.Create(name);
-            Console.WriteLine("subject created successfully");
+            Console.WriteLine("subject created successfully..please enter");
             Console.ReadLine();
         }
         private void createTeacher()
@@ -131,7 +131,7 @@ namespace SchoolApp.Panels
             var fullname = Console.ReadLine()?.Trim();
             Console.Write("Teacher user name: ");
             var username = Console.ReadLine()?.Trim();
-            if (!_usernameChecker.isValid(username))
+            if (!_usernameChecker.IsValid(username))
                 Console.WriteLine("Invalid username");
 
             if (_teacherService.GetByUserName(username) is not null)
@@ -139,13 +139,14 @@ namespace SchoolApp.Panels
             Console.Write("teacher password: ");
             var password = Console.ReadLine()?.Trim();
             _teacherService.Create(fullname, username, password);
-            Console.WriteLine("Teacher created successfully");
+            Console.WriteLine("Teacher created successfully..please enter");
+            Console.ReadLine();
 
         }
 
         private void ViewClasses()
         {
-            Console.WriteLine();
+
             while (true)
             {
                 Console.Clear();
@@ -160,35 +161,35 @@ namespace SchoolApp.Panels
                 foreach (var c in classes)
                 {
                     Console.WriteLine($"- {c.Name}");
-                    Console.WriteLine();
-                    Console.WriteLine("what do you want to do?");
-                    Console.WriteLine("1. Edit Class");
-                    Console.WriteLine("2. Delete Class");
-                    Console.WriteLine("3. Assign Subject");
-                    Console.WriteLine("4. Back to Admin Panel");
-                    Console.Write("Please Select an option: ");
-
-                    var opt = Console.ReadLine()?.Trim();
-                    switch (opt)
-                    {
-                        case "1":
-                            EditClass();
-                            break;
-                        case "2":
-                            DeleteClass();
-                            break;
-                        case "3":
-                            assignSubjectToClass();
-                            break;
-                        case "4":
-                            return;
-                        default:
-                            Console.WriteLine("Invalid choice..please enter");
-                            Console.ReadLine();
-                            break;
-                    }
-
                 }
+                Console.WriteLine();
+                Console.WriteLine("what do you want to do?");
+                Console.WriteLine("1. Edit Class");
+                Console.WriteLine("2. Delete Class");
+                Console.WriteLine("3. Assign Subject");
+                Console.WriteLine("4. Back to Admin Panel");
+                Console.Write("Please Select an option: ");
+
+                var opt = Console.ReadLine()?.Trim();
+                switch (opt)
+                {
+                    case "1":
+                        EditClass();
+                        break;
+                    case "2":
+                        DeleteClass();
+                        break;
+                    case "3":
+                        assignSubjectToClass();
+                        break;
+                    case "4":
+                        return;
+                    default:
+                        Console.WriteLine("Invalid choice..please enter");
+                        Console.ReadLine();
+                        break;
+                }
+
             }
         }
 
@@ -220,7 +221,7 @@ namespace SchoolApp.Panels
                 return;
             }
             var updated = _classService.Update(cls.Id, newName);
-            Console.WriteLine(updated ? "class updated successfully" : "failed to update");
+            Console.WriteLine(updated ? "class updated successfully..please enter" : "failed to update");
             Console.ReadLine();
         }
         private void DeleteClass()
@@ -236,7 +237,7 @@ namespace SchoolApp.Panels
                 return;
             }
             var deleted = _classService.Delete(cls.Id);
-            Console.WriteLine(deleted ? "class deleted successfully" : "failed to delete..please enter");
+            Console.WriteLine(deleted ? "class deleted successfully..please enter" : "failed to delete..please enter");
             Console.ReadLine();
         }
         private void assignSubjectToClass()
@@ -267,10 +268,10 @@ namespace SchoolApp.Panels
                 return;
             }
             var assigned = _classesSubjectsService.AssignSubjectToClass(cls.Id, sbj.Id);
-            Console.WriteLine(assigned ? "subject assigned to a class successfully" : "failed to assigned a subject to a class");
+            Console.WriteLine(assigned ? "subject assigned to a class successfully..please enter" : "failed to assigned a subject to a class");
             Console.ReadLine();
         }
-       
+
         public void ViewSubjects()
         {
             while (true)
@@ -318,7 +319,7 @@ namespace SchoolApp.Panels
             Console.Write("current subject name: ");
             var current = Console.ReadLine()?.Trim();
             var sbj = _subjectService.getByName(current);
-            if(sbj == null)
+            if (sbj == null)
             {
                 Console.WriteLine("subject not found.please enter");
                 Console.ReadLine();
@@ -326,21 +327,21 @@ namespace SchoolApp.Panels
             }
             Console.WriteLine("new subject name: ");
             var newName = Console.ReadLine()?.Trim();
-            if(!_subjectChecker.isValidName(newName))
+            if (!_subjectChecker.isValidName(newName))
             {
                 Console.WriteLine("Invalid subject name..please enter");
                 Console.ReadLine();
                 return;
             }
             var newSbj = _subjectService.getByName(newName);
-            if(newSbj is not null && newSbj.Id != sbj.Id )
+            if (newSbj is not null && newSbj.Id != sbj.Id)
             {
                 Console.WriteLine("this subject name already exists..please enter");
                 Console.ReadLine();
                 return;
             }
             var updated = _subjectService.Update(sbj.Id, newName);
-            Console.WriteLine(updated ? "subject updated successfully" : "failed to update subject.please enter");
+            Console.WriteLine(updated ? "subject updated successfully..please enter" : "failed to update subject.please enter");
             Console.ReadLine();
         }
 
@@ -349,15 +350,15 @@ namespace SchoolApp.Panels
             Console.WriteLine("please provide information to delete subject: ");
             Console.Write("subject name: ");
             var subjectName = Console.ReadLine()?.Trim();
-            var subject = _subjectService.getByName(subjectName);  
-            if(subject == null)
+            var subject = _subjectService.getByName(subjectName);
+            if (subject == null)
             {
                 Console.WriteLine("No subject found..please enter");
                 Console.ReadLine();
                 return;
             }
             var deleted = _subjectService.Delete(subject.Id);
-            Console.WriteLine(deleted ? "subject deleted successfully" : "failed to delete subject..please enter");
+            Console.WriteLine(deleted ? "subject deleted successfully..please enter" : "failed to delete subject..please enter");
             Console.ReadLine();
         }
 
@@ -366,9 +367,9 @@ namespace SchoolApp.Panels
             Console.WriteLine();
             Console.WriteLine("Provide following information to assign a teacher:");
             Console.Write("Class name: ");
-            var className = Console.ReadLine()?.Trim(); 
+            var className = Console.ReadLine()?.Trim();
             var cls = _classService.GetByName(className);
-            if(cls == null)
+            if (cls == null)
             {
                 Console.WriteLine("class not found..please enter");
                 Console.ReadLine();
@@ -387,7 +388,7 @@ namespace SchoolApp.Panels
             var teacherUserName = Console.ReadLine()?.Trim();
             var teacher = _teacherService.GetByUserName(teacherUserName);
             var assignedTeacher = _classesSubjectsService.assignteacher(teacher.Id, cls.Id, sbj.Id);
-            Console.WriteLine(assignedTeacher ? "Teacher assigned successfully" : "failed to Assign Teacher To a Class Subject");
+            Console.WriteLine(assignedTeacher ? "Teacher assigned successfully please enter" : "failed to Assign Teacher To a Class Subject");
             Console.ReadLine();
         }
 
@@ -395,14 +396,14 @@ namespace SchoolApp.Panels
         {
             Console.Clear();
             var teachers = _teacherService.GetAll().ToList();
-            if(!teachers.Any())
+            if (!teachers.Any())
             {
                 Console.WriteLine("no teachers found..please enter");
                 Console.ReadLine();
                 return;
             }
             Console.WriteLine("teachers: ");
-            foreach(var t in teachers)
+            foreach (var t in teachers)
             {
                 Console.WriteLine($"- {t.FullName} [Username: {t.Username}]");
             }

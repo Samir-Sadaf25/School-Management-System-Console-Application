@@ -7,13 +7,14 @@ using System.Threading.Tasks;
 
 namespace SchoolApp.Utilities
 {
-    public class UsernameChecker
+    public class UsernameChecker : IUsernameChecker
     {
         public bool IsValid(string username)
         {
-            if (string.IsNullOrWhiteSpace(username)) return false;
-            var trimmed = username.Trim();
-            return Regex.IsMatch(trimmed, @"^[a-zA-Z0-9_]{3,20}$");
+            if (string.IsNullOrWhiteSpace(username)) 
+                return false;
+           
+            return Regex.IsMatch(username, @"^[a-zA-Z0-9._\-]+$");
         }
     }
 }
