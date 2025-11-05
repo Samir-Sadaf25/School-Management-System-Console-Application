@@ -47,7 +47,8 @@ namespace SchoolApp.Data
 
             modelBuilder.Entity<ClassSubject>()
                      .HasIndex(cs => new { cs.ClassRoomId, cs.SubjectId }).IsUnique();
-
+            
+            modelBuilder.Entity<ResultSheet>().HasIndex(r => new { r.ClassRoomId, r.SubjectId, r.StudentName }).IsUnique();
 
             // many to many relationships
             modelBuilder.Entity<TeacherAssignment>().HasOne(t => t.Teacher)
@@ -91,5 +92,7 @@ namespace SchoolApp.Data
         public DbSet<Student> Students { get; set; }
         public DbSet<Grade> Grades { get; set; }
         public DbSet<ClassSubject> ClassSubjects { get; set; }
+        public DbSet<ResultSheet> ResultSheets { get; set; }
+
     }
 }

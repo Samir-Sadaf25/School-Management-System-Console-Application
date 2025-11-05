@@ -1,4 +1,5 @@
-﻿using SchoolApp.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using SchoolApp.Data;
 using SchoolApp.Models;
 using SchoolApp.Services.Interfaces;
 using System;
@@ -75,6 +76,37 @@ namespace SchoolApp.Services
             _db.ClassSubjects.Add(csEntity);
             _db.SaveChanges();
             return true;
+        }
+
+        public bool IsAssignedTeacher(string className, string subjectName, User teacher)
+        {
+            var cls = _db.ClassRooms.SingleOrDefault(c => c.Name == className);
+            if (cls == null)
+                return false;
+
+            return _db.TeacherAssignments.Any(a => a.ClassRoomId == cls.Id && a.TeacherId == teacher.Id);
+        }
+
+        public bool IsAssignedTeachertoClass(string className, User teacher)
+        {
+            var cls = _db.ClassRooms.FirstOrDefault(c => c.Name == className);
+            if (cls == null)
+                return false;
+
+            return _db.TeacherAssignments.Any(a => a.ClassRoomId == cls.Id && a.TeacherId == teacher.Id);
+        }
+
+        public IDictionary<string, List<string>> GetAssignedClassesSubjects(User teacher)
+        {
+            var assignments = _db.TeacherAssignments.Where(a => a.TeacherId == teacher.Id)
+            .Include(a => a.ClassRoom)
+            .Include(a => a.Subject).ToList();
+
+            return assignments.GroupBy(a => a.ClassRoom.Name)
+                .ToDictionary(g => g.Key,
+                    g => g.Select(a => a.Subject.Name)
+                    .Distinct().ToList()
+                );
         }
     }
 }

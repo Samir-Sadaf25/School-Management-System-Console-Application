@@ -100,6 +100,43 @@ namespace SchoolApp.Migrations
                     b.ToTable("Grades", (string)null);
                 });
 
+            modelBuilder.Entity("SchoolApp.Models.ResultSheet", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClassRoomId")
+                        .HasColumnType("int");
+
+                    b.Property<double?>("FinalTerm")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("FirstTerm")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("MidTerm")
+                        .HasColumnType("float");
+
+                    b.Property<string>("StudentName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubjectId");
+
+                    b.HasIndex("ClassRoomId", "SubjectId", "StudentName")
+                        .IsUnique();
+
+                    b.ToTable("ResultSheets");
+                });
+
             modelBuilder.Entity("SchoolApp.Models.Student", b =>
                 {
                     b.Property<int>("Id")
@@ -259,6 +296,25 @@ namespace SchoolApp.Migrations
                     b.Navigation("Subject");
 
                     b.Navigation("Teacher");
+                });
+
+            modelBuilder.Entity("SchoolApp.Models.ResultSheet", b =>
+                {
+                    b.HasOne("SchoolApp.Models.ClassRoom", "ClassRoom")
+                        .WithMany()
+                        .HasForeignKey("ClassRoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SchoolApp.Models.Subject", "Subject")
+                        .WithMany()
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ClassRoom");
+
+                    b.Navigation("Subject");
                 });
 
             modelBuilder.Entity("SchoolApp.Models.Student", b =>
