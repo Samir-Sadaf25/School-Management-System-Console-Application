@@ -14,7 +14,9 @@ namespace SchoolApp.Data
         private readonly string _connectionString;
         public AppDbContext()
         {
-            _connectionString = "Server=DESKTOP-3DSR15I;Database=SchoolApp;User Id=REPLACE_WITH_DATABASE_USER;Password=REPLACE_WITH_DATABASE_PASSWORD;Trust Server Certificate = True";
+            _connectionString = "Data Source=.\\SQLEXPRESS;Initial Catalog=SchoolApp;User ID=REPLACE_WITH_DATABASE_USER; Password=REPLACE_WITH_DATABASE_PASSWORD;TrustServerCertificate=True;";
+          
+            //"Server=DESKTOP-3DSR15I;Database=SchoolApp;User Id=REPLACE_WITH_DATABASE_USER;Password=REPLACE_WITH_DATABASE_PASSWORD;Trust Server Certificate = True";
         }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
