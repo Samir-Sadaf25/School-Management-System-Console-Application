@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using SchoolApp.Models;
 using SchoolApp.Utilities;
 using System;
@@ -14,9 +14,9 @@ namespace SchoolApp.Data
         private readonly string _connectionString;
         public AppDbContext()
         {
-            _connectionString = "Data Source=.\\SQLEXPRESS;Initial Catalog=SchoolApp;User ID=REPLACE_WITH_DATABASE_USER; Password=REPLACE_WITH_DATABASE_PASSWORD;TrustServerCertificate=True;";
-          
-            //"Server=DESKTOP-3DSR15I;Database=SchoolApp;User Id=REPLACE_WITH_DATABASE_USER;Password=REPLACE_WITH_DATABASE_PASSWORD;Trust Server Certificate = True";
+            _connectionString = Environment.GetEnvironmentVariable("SCHOOLAPP_CONNECTION_STRING")
+                ?? throw new InvalidOperationException(
+                    "Set SCHOOLAPP_CONNECTION_STRING before starting the application.");
         }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -63,27 +63,6 @@ namespace SchoolApp.Data
             modelBuilder.Entity<TeacherAssignment>().HasOne(s => s.Subject)
                 .WithMany(t => t.TeacherAssignments)
                 .HasForeignKey(s => s.SubjectId);
-            var admin = new User
-            {
-                Id = 1,
-                Username = "admin",
-                Password = "REPLACE_WITH_ADMIN_PASSWORD",
-                FullName = "Admin User",
-                UserType = UserType.Admin
-            };
-
-            var teacher = new User
-            {
-                Id = 2,
-                Username = "teacher1",
-                Password = "REPLACE_WITH_TEACHER_PASSWORD",
-                FullName = "Teacher One",
-                UserType = UserType.Teacher
-            };
-
-            modelBuilder.Entity<User>().HasData(admin, teacher);
-
-
             base.OnModelCreating(modelBuilder);
         }
 

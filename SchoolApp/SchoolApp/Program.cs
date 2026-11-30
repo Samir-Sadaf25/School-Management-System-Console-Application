@@ -7,6 +7,7 @@ using SchoolApp.Utilities;
 using var db = new AppDbContext();
 Console.WriteLine("Ensuring database exists and seeded data are available.");
 db.Database.EnsureCreated();
+SeedDevelopmentUsers(db);
 
 Console.Write("Username: ");
 var username = Console.ReadLine();
@@ -66,4 +67,37 @@ else if (user.UserType == UserType.Teacher)
 else
 {
     Console.WriteLine("Logged in user is not an admin or teacher");
+}
+
+static void SeedDevelopmentUsers(AppDbContext db)
+{
+    if (db.Users.Any())
+        return;
+
+    var adminPassword = Environment.GetEnvironmentVariable("SCHOOLAPP_ADMIN_PASSWORD");
+    var teacherPassword = Environment.GetEnvironmentVariable("SCHOOLAPP_TEACHER_PASSWORD");
+
+    if (string.IsNullOrWhiteSpace(adminPassword) || string.IsNullOrWhiteSpace(teacherPassword))
+    {
+        throw new InvalidOperationException(
+            "Set SCHOOLAPP_ADMIN_PASSWORD and SCHOOLAPP_TEACHER_PASSWORD before starting the application.");
+    }
+
+    db.Users.AddRange(
+        new User
+        {
+            Username = "admin",
+            Password = adminPassword,
+            FullName = "Admin User",
+            UserType = UserType.Admin
+        },
+        new User
+        {
+            Username = "teacher1",
+            Password = teacherPassword,
+            FullName = "Teacher One",
+            UserType = UserType.Teacher
+        });
+
+    db.SaveChanges();
 }

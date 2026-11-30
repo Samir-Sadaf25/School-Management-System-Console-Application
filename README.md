@@ -24,7 +24,7 @@ A role-based C# console application for managing classes, subjects, teachers, an
 
 - Username/password login.
 - Admin and teacher roles.
-- Development accounts seeded by the application.
+- Development accounts created from environment variables on first run.
 - Passwords are currently stored and compared as plain text. BCrypt is not implemented.
 
 ## Technologies
@@ -63,9 +63,9 @@ The application uses SQL Server and defines these main tables:
 
 Student and Grade entities also exist in the model and migrations, but the current teacher menus use ResultSheets and store student names directly.
 
-The connection string is currently hard-coded in Data/AppDbContext.cs and targets SQL Server Express with database name SchoolApp. Update it for your own environment, and do not commit real database credentials.
+The connection string is read from the SCHOOLAPP_CONNECTION_STRING environment variable. Do not commit database credentials.
 
-At startup, Program.cs calls Database.EnsureCreated(). EF Core migrations are also included in the repository.
+At startup, Program.cs calls Database.EnsureCreated() and creates the initial admin and teacher accounts from environment variables when the Users table is empty. EF Core migrations are also included in the repository.
 
 ## Setup
 
@@ -85,14 +85,17 @@ dotnet build SchoolApp/SchoolApp.sln
 dotnet run --project SchoolApp/SchoolApp/SchoolApp.csproj
 ~~~
 
-### Development accounts
+### Local environment variables
 
-| Role | Username | Password |
-| --- | --- | --- |
-| Administrator | admin | REPLACE_WITH_ADMIN_PASSWORD |
-| Teacher | teacher1 | REPLACE_WITH_TEACHER_PASSWORD |
+Set these values before the first run. Use your own SQL Server connection string and passwords:
 
-Change these credentials before using the application beyond local demonstration.
+~~~powershell
+$env:SCHOOLAPP_CONNECTION_STRING = "Server=.\\SQLEXPRESS;Database=SchoolApp;User Id=<user>;Password=<password>;TrustServerCertificate=True;"
+$env:SCHOOLAPP_ADMIN_PASSWORD = "<admin-password>"
+$env:SCHOOLAPP_TEACHER_PASSWORD = "<teacher-password>"
+~~~
+
+The account usernames are `admin` and `teacher1`. The application creates them only when the Users table is empty.
 
 ## Typical Workflow
 
@@ -106,7 +109,7 @@ Change these credentials before using the application beyond local demonstration
 ## Known Limitations
 
 - Passwords are not hashed.
-- The connection string and seed credentials are in source code.
+- Passwords supplied at runtime are stored as plain text.
 - Console password input is visible while typing.
 - There is no automated test project.
 - Several nullable-reference warnings remain during build.
